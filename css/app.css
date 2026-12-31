@@ -85,7 +85,7 @@ input,select,textarea{background:var(--caja)}dialog{background:var(--caja)}
 .uno{background:var(--caja);border:1px solid var(--line);border-radius:16px;padding:22px 18px}
 @media(max-width:899px){.top{flex-direction:column;gap:10px}.top>div{width:100%}}
 h1,h2,h3{font-weight:600}
-body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background:var(--img) no-repeat center/contain;width:640px;height:735px;right:-230px;bottom:20px}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background:var(--img) no-repeat center/contain;width:783px;height:866px;right:-230px;bottom:-111px}
 .top{position:relative;overflow:hidden;min-height:112px;border-radius:16px;padding:16px 16px 16px 18px;color:#eef3fa;background:linear-gradient(120deg,#0f2a4d 0%,#052b55 60%,#0b3a70 100%);box-shadow:0 8px 24px #052b5538}
 .top::after{content:"";position:absolute;right:16px;top:14px;width:96px;height:118px;background:url(../img/ala-marca.svg) no-repeat center/contain}
 .top>*{position:relative;z-index:1}.top h1{color:#fff}.top small{color:#b7c9e0}.top .pill{background:#0a2140;border-color:#3b5f8c;color:#eef3fa}.top .pill i{background:#5fd3a6}.top .pill.mal i{background:#ff9484}.top .pill.va i{background:#f2b632}
@@ -93,5 +93,5 @@ body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background:
 .lb header{border-bottom:2px solid #f2b632}.dh>div+div{border-left:1px solid var(--line)}.as div{border-left:2px solid #f2b632}.saldo{border-top:1px solid var(--line)}.saldo b{border-bottom:0;color:var(--ac)}
 nav .mas svg{background:#f2b632;color:#1a1405}dialog{border-radius:20px 20px 0 0}
 @media(max-width:899px){.top>div{padding-right:108px}}
-@media(min-width:900px){.top{align-items:center}body::after{width:1010px;height:1160px;right:-120px;bottom:-190px}.top{min-height:148px;padding:22px 26px}.top::after{right:196px;top:16px;width:96px;height:116px}dialog{border-radius:20px}nav [aria-current]{background:#ffffff1a}nav .mas{color:#fff}}
+@media(min-width:900px){.top{align-items:center}body::after{width:1235px;height:1367px;right:-120px;bottom:-397px}.top{min-height:148px;padding:22px 26px}.top::after{right:196px;top:16px;width:96px;height:116px}dialog{border-radius:20px}nav [aria-current]{background:#ffffff1a}nav .mas{color:#fff}}
 
