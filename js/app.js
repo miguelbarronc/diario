@@ -1,7 +1,7 @@
 import { ahora, f, iso, mas, mesMas, lunes, largo, corto, hh, N, DS, ML, registro } from './texto.js';
 import { lee, pon, nuevoId, pide, empareja, cola, encola, envia, deshaz, concilia, olvida } from './puerta.js';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
 let { dia: HOY, hora: HORA } = ahora();
 let D = lee('datos', null), S = { v: 'hoy', sub: 'sem', sem: lunes(HOY), mes: HOY.slice(0, 7) + '-01', sel: HOY, area: '', busca: '' };
@@ -151,7 +151,7 @@ function conecta() {
   const n = lee('nombre', esIphone() ? 'iPhone' : 'i7');
   const forma = `<form id="fe"><label>¿Qué aparato es?<select id="en">${['iPhone', 'i7', 'Ryzen'].map((x) => `<option ${x === n ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>Pega aquí el texto que empieza con DIARIO<textarea id="ep" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label><p id="em" class="mal" role="alert" hidden></p><button class="b f" id="eb">Conectar</button></form>`;
   const safari = esIphone() && !enInicio();      // en Safari primero va el ícono; conectar aquí queda guardado abajo
-  return `<div class="uno"><img src="icons/icon-192.png" alt=""><h1>Diario</h1>${aviso ? `<p class="mal">${esc(aviso)}</p>` : ''}`
+  return `<div class="uno"><img src="icons/alas-192.png" alt=""><h1>Diario</h1>${aviso ? `<p class="mal">${esc(aviso)}</p>` : ''}`
     + (safari ? `<div class="nota"><b>Primero agrégala a tu inicio.</b><ol><li>Toca el botón Compartir de Safari.</li><li>Toca Agregar a inicio y luego Agregar.</li><li>Cierra Safari y abre Diario desde su ícono. Ahí la conectas.</li></ol></div><p><small>Lo que conectes en Safari no pasa al ícono.</small></p><details><summary>Conectarla solo en Safari</summary>${forma}</details>`
       : `<p>Este aparato todavía no está conectado con tu agenda.</p>${forma}`) + '</div>';
 }
