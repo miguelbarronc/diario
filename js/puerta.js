@@ -44,9 +44,17 @@ export function envia(ver) {
       }
       if (c.estado === 'enviado' || c.estado === 'mal') continue;
       cambia(id, { intento: true });
-      const r = await pide('captura', { captura: { id, tipo: c.tipo, titulo: c.titulo, area: c.area, limite: c.limite, dia: c.dia, hora: c.hora } });
+      if (c.tipo === 'op') {                                         // un cambio a algo que ya existe
+        const r = await pide('cambia', { id, k: c.k, op: c.op, campos: c.campos, i: c.i, dia: c.dia });
+        if (r.ok) cambia(id, { estado: 'enviado', en: Date.now() });
+        else if (r.motivo === 'datos' || r.motivo === 'existe') { cambia(id, null); ver?.('nocambio', c, r); }
+        else if (r.motivo !== 'error') return r;
+        ver?.('cola'); continue;
+      }
+      const r = await pide('captura', { captura: { id, tipo: c.tipo, titulo: c.titulo, area: c.area, limite: c.limite, dia: c.dia, hora: c.hora, extra: c.extra, fin: c.fin, lugar: c.lugar, amb: c.amb } });
+      if (r.ok && r.k) pon('cola', cola().map((x) => (x.tipo === 'op' && x.k === id ? { ...x, k: r.k } : x)));       // sus cambios ya usan el nombre que le dio la puerta
       if (r.ok && r.ya) { cambia(id, null); ver?.('ya', c, r); }
-      else if (r.ok) cambia(id, c.tipo !== 'pen' ? { estado: 'enviado', listo: true } : { estado: 'enviado' });
+      else if (r.ok) cambia(id, c.tipo !== 'pen' ? { estado: 'enviado', listo: true } : { estado: 'enviado', k: r.k });
       else if (r.motivo === 'datos') cambia(id, { estado: 'mal' });
       else if (r.motivo !== 'error') return r;                       // sin internet o sin permiso: lo demás también espera
       ver?.('cola');
@@ -65,9 +73,10 @@ export function deshaz(cap) {
   else cambia(id, { quitar: true });
 }
 /** Con lo que contestó la puerta, saca de la cola lo que ya está en tu lista y vuelve a mandar lo que no llegó. */
-export function concilia(est) {
+export function concilia(est, desde) {
   pon('cola', cola().flatMap((c) => {
     if (c.quitar || c.estado !== 'enviado') return [c];
+    if (c.tipo === 'op') return c.en <= desde ? [] : [c];             // lo que contestó la puerta ya trae este cambio
     if (c.listo || est[c.id] === 'lista') return [];
     return [est[c.id] === 'falta' ? { ...c, estado: 'local' } : { ...c, vista: est[c.id] === 'espera' || c.vista }];
   }));
