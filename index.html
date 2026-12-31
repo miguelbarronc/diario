@@ -26,10 +26,12 @@
   <div class="acc"><button type="button" class="b" data-a="tipo" data-x="pen" id="t-pen">Pendiente</button><button type="button" class="b" data-a="tipo" data-x="cita" id="t-cita">Cita</button><button type="button" class="b" data-a="tipo" data-x="nota" id="t-nota">Nota</button></div>
   <label>Escríbelo como lo dirías<input id="q" maxlength="600" enterkeyhint="done" autocapitalize="sentences"></label>
   <div id="lee" aria-live="polite"></div>
-  <div class="two"><label>Día<input type="date" id="fd"></label><label id="lh">Hora<input type="time" id="fh"></label><label id="la">Área<select id="fa"><option>General</option><option>Recursos financieros</option><option>Recursos materiales</option><option>Recursos humanos</option><option>Dirección</option></select></label></div>
+  <div class="two"><label>Día<input type="date" id="fd"></label><label id="lh">Hora<input type="time" id="fh"></label><label id="la">Área<select id="fa"><option>General</option><option>Recursos financieros</option><option>Recursos materiales</option><option>Recursos humanos</option><option>Dirección</option><option>Personal</option></select></label></div>
+  <details id="mo"><summary>Más opciones</summary><div class="two"><label id="lf">Termina<input type="time" id="ff"></label><label id="lb">Es de<select id="fb"><option value="">Sin marca</option><option value="t">Trabajo</option><option value="p">Personal</option></select></label><label id="lp1">Prioridad<select id="fp"><option value="">Media</option><option>Alta</option><option>Baja</option></select></label><label id="lr">Se repite<select id="fr"><option value="">No</option><option value="semana">Cada semana</option><option value="mes">Cada mes</option><option value="anio">Cada año</option></select></label></div><label id="ll">Lugar<input id="fl" maxlength="200"></label><label id="lw">Aviso por Telegram<input type="datetime-local" id="fw"></label><label id="ln">Notas<input id="fn" maxlength="500"></label></details>
   <div class="acc"><button class="b f" id="gu">Guardar</button><button type="button" class="b" data-a="cierra">Cancelar</button></div>
 </form></dialog>
 
+<dialog id="ed" aria-label="Editar"><form id="fed" class="in" autocomplete="off"><div id="edx"></div></form></dialog>
 <dialog id="con" aria-label="Conexión y aparatos"><div class="in" id="cx"></div></dialog>
 <div id="av" role="status" hidden><span></span><button id="des" data-a="des">Deshacer</button></div>
 <script type="module" src="js/app.js"></script>
