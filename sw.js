@@ -1,6 +1,6 @@
 // Guarda la app (vacía, sin datos) para que abra sin internet. Al publicar cambios, sube VERSION aquí y en js/app.js.
-const VERSION = '1.1.0', CACHE = `diario-${VERSION}`;
-const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './js/app.js', './js/puerta.js', './js/texto.js', './fonts/zilla-slab-500.woff2', './fonts/zilla-slab-700.woff2', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const VERSION = '1.2.0', CACHE = `diario-${VERSION}`;
+const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './js/app.js', './js/puerta.js', './js/texto.js', './fonts/outfit-600.woff2', './img/ala-dia.svg', './img/ala-noche.svg', './img/ala-marca.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((c) => c.startsWith('diario-') && c !== CACHE).map((c) => caches.delete(c)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
